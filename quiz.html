@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Brawl Stars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .back-btn-container {
+            margin-bottom: 30px;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quiz-intro {
+            background: rgba(22, 33, 62, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid var(--galben);
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--umbra-mare);
+        }
+        
+        .quiz-intro p {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--alb);
+        }
+        
+        .quiz-intro .highlight {
+            color: var(--galben);
+            font-weight: bold;
+        }
+        
+        .question-card {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(106, 13, 173, 0.95));
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 3px solid var(--galben);
+            box-shadow: var(--umbra-mare);
+            animation: slide-in 0.6s ease-out backwards;
+        }
+        
+        .question-card:nth-child(1) { animation-delay: 0.1s; }
+        .question-card:nth-child(2) { animation-delay: 0.2s; }
+        .question-card:nth-child(3) { animation-delay: 0.3s; }
+        .question-card:nth-child(4) { animation-delay: 0.4s; }
+        .question-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--galben);
+            color: var(--negru);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            color: var(--alb);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 var(--negru);
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .option {
+            background: rgba(22, 33, 62, 0.8);
+            padding: 15px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            color: var(--alb);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            background: rgba(255, 217, 61, 0.2);
+            border-color: var(--galben);
+            transform: translateX(8px);
+        }
+        
+        .option.selected {
+            background: rgba(255, 217, 61, 0.3);
+            border-color: var(--galben);
+            box-shadow: 0 0 15px rgba(255, 217, 61, 0.5);
+        }
+        
+        .option.correct {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ECDC4;
+            animation: correct-pulse 0.6s ease;
+        }
+        
+        .option.wrong {
+            background: rgba(230, 57, 70, 0.4);
+            border-color: var(--rosu);
+            animation: wrong-shake 0.5s ease;
+        }
+        
+        @keyframes correct-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes wrong-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .option-letter {
+            background: var(--mov);
+            color: var(--alb);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .option.correct .option-letter { background: #4ECDC4; }
+        .option.wrong .option-letter { background: var(--rosu); }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-quiz {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Lilita One', cursive;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: var(--umbra);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-verifica {
+            background: linear-gradient(135deg, #4ECDC4, var(--albastru));
+            color: var(--alb);
+            border: 3px solid var(--galben);
+        }
+        
+        .btn-verifica:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.5);
+        }
+        
+        .btn-reseteaza {
+            background: linear-gradient(135deg, var(--rosu), var(--portocaliu));
+            color: var(--alb);
+            border: 3px solid var(--galben);
+        }
+        
+        .btn-reseteaza:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.5);
+        }
+        
+        .btn-quiz:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .rezultat {
+            background: linear-gradient(135deg, var(--galben), var(--portocaliu));
+            color: var(--negru);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            border: 4px solid var(--alb);
+            box-shadow: var(--umbra-mare);
+            display: none;
+            animation: reveal 0.6s ease-out;
+        }
+        
+        .rezultat.show {
+            display: block;
+        }
+        
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .rezultat h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0 var(--alb);
+        }
+        
+        .scor {
+            font-size: 4rem;
+            color: var(--negru);
+            text-shadow: 3px 3px 0 var(--alb);
+            margin: 20px 0;
+        }
+        
+        .mesaj-final {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.2rem;
+            color: var(--negru);
+            font-weight: bold;
+        }
+        
+        .emoji-rezultat {
+            font-size: 5rem;
+            display: block;
+            margin: 15px 0;
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+            
+            .option-letter {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .btn-quiz {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .scor {
+                font-size: 3rem;
+            }
+            
+            .rezultat h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>🎮 PROIECT BRAWL STARS 🎮</h1>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">🏠 Acasă</a>
+            <a href="jocuri-similare.html" class="nav-link">🎯 Jocuri Similare</a>
+            <a href="galerie.html" class="nav-link">🖼️ Galerie</a>
+            <a href="quiz.html" class="nav-link activ">❓ Quiz</a>
+            <a href="contact.html" class="nav-link">📧 Contact</a>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="back-btn-container">
+            <a href="index.html" class="btn-back">⬅ Înapoi la Pagina Principală</a>
+        </div>
+        
+        <h2 class="page-title">❓ QUIZ BRAWL STARS ❓</h2>
+        
+        <div class="quiz-container">
+            <div class="quiz-intro">
+                <p>
+                    🎯 Testează-ți cunoștințele despre <span class="highlight">Brawl Stars</span>! 
+                    Răspunde la cele <span class="highlight">5 întrebări</span> și află ce scor obții. 
+                    Selectează un răspuns la fiecare întrebare, apoi apasă butonul de verificare!
+                </p>
+            </div>
+            
+            <div id="quiz-form">
+                <!-- Întrebarea 1 -->
+                <div class="question-card" data-question="1" data-correct="b">
+                    <span class="question-number">Întrebarea 1</span>
+                    <h3 class="question-text">Ce companie a dezvoltat jocul Brawl Stars?</h3>
+                    <div class="options">
+                        <div class="option" data-answer="a">
+                            <span class="option-letter">A</span>
+                            <span>Epic Games</span>
+                        </div>
+                        <div class="option" data-answer="b">
+                            <span class="option-letter">B</span>
+                            <span>Supercell</span>
+                        </div>
+                        <div class="option" data-answer="c">
+                            <span class="option-letter">C</span>
+                            <span>Activision</span>
+                        </div>
+                        <div class="option" data-answer="d">
+                            <span class="option-letter">D</span>
+                            <span>Riot Games</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Întrebarea 2 -->
+                <div class="question-card" data-question="2" data-correct="c">
+                    <span class="question-number">Întrebarea 2</span>
+                    <h3 class="question-text">Câte gemuri trebuie să adune o echipă pentru a câștiga în modul Gem Grab?</h3>
+                    <div class="options">
+                        <div class="option" data-answer="a">
+                            <span class="option-letter">A</span>
+                            <span>5 gemuri</span>
+                        </div>
+                        <div class="option" data-answer="b">
+                            <span class="option-letter">B</span>
+                            <span>7 gemuri</span>
+                        </div>
+                        <div class="option" data-answer="c">
+                            <span class="option-letter">C</span>
+                            <span>10 gemuri</span>
+                        </div>
+                        <div class="option" data-answer="d">
+                            <span class="option-letter">D</span>
+                            <span>15 gemuri</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Întrebarea 3 -->
+                <div class="question-card" data-question="3" data-correct="a">
+                    <span class="question-number">Întrebarea 3</span>
+                    <h3 class="question-text">Care brawler este cunoscut pentru abilitatea sa de invizibilitate?</h3>
+                    <div class="options">
+                        <div class="option" data-answer="a">
+                            <span class="option-letter">A</span>
+                            <span>Leon</span>
+                        </div>
+                        <div class="option" data-answer="b">
+                            <span class="option-letter">B</span>
+                            <span>Shelly</span>
+                        </div>
+                        <div class="option" data-answer="c">
+                            <span class="option-letter">C</span>
+                            <span>El Primo</span>
+                        </div>
+                        <div class="option" data-answer="d">
+                            <span class="option-letter">D</span>
+                            <span>Poco</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Întrebarea 4 -->
+                <div class="question-card" data-question="4" data-correct="b">
+                    <span class="question-number">Întrebarea 4</span>
+                    <h3 class="question-text">Care mod de joc este versiunea Brawl Stars de battle royale?</h3>
+                    <div class="options">
+                        <div class="option" data-answer="a">
+                            <span class="option-letter">A</span>
+                            <span>Brawl Ball</span>
+                        </div>
+                        <div class="option" data-answer="b">
+                            <span class="option-letter">B</span>
+                            <span>Showdown</span>
+                        </div>
+                        <div class="option" data-answer="c">
+                            <span class="option-letter">C</span>
+                            <span>Heist</span>
+                        </div>
+                        <div class="option" data-answer="d">
+                            <span class="option-letter">D</span>
+                            <span>Bounty</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Întrebarea 5 -->
+                <div class="question-card" data-question="5" data-correct="d">
+                    <span class="question-number">Întrebarea 5</span>
+                    <h3 class="question-text">În ce an a fost lansat oficial jocul Brawl Stars la nivel global?</h3>
+                    <div class="options">
+                        <div class="option" data-answer="a">
+                            <span class="option-letter">A</span>
+                            <span>2015</span>
+                        </div>
+                        <div class="option" data-answer="b">
+                            <span class="option-letter">B</span>
+                            <span>2016</span>
+                        </div>
+                        <div class="option" data-answer="c">
+                            <span class="option-letter">C</span>
+                            <span>2017</span>
+                        </div>
+                        <div class="option" data-answer="d">
+                            <span class="option-letter">D</span>
+                            <span>2018</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn-quiz btn-verifica" id="btn-verifica">✅ Verifică Răspunsurile</button>
+                <button class="btn-quiz btn-reseteaza" id="btn-reseteaza">🔄 Reia Quiz-ul</button>
+            </div>
+            
+            <div class="rezultat" id="rezultat">
+                <span class="emoji-rezultat" id="emoji-rezultat">🎉</span>
+                <h3 id="titlu-rezultat">Felicitări!</h3>
+                <div class="scor" id="scor">0 / 5</div>
+                <p class="mesaj-final" id="mesaj-final">Apasă "Reia Quiz-ul" pentru a încerca din nou!</p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>📚 Realizat de: <span class="nume">Ciobota Bianca</span>, clasa a XI-a E 📚</p>
+    </footer>
+    
+    <script>
+        // Selectare opțiuni
+        const optiuni = document.querySelectorAll('.option');
+        const intrebari = document.querySelectorAll('.question-card');
+        const btnVerifica = document.getElementById('btn-verifica');
+        const btnReseteaza = document.getElementById('btn-reseteaza');
+        const rezultat = document.getElementById('rezultat');
+        const scorEl = document.getElementById('scor');
+        const titluRezultat = document.getElementById('titlu-rezultat');
+        const mesajFinal = document.getElementById('mesaj-final');
+        const emojiRezultat = document.getElementById('emoji-rezultat');
+        
+        // Adăugare event listener pentru fiecare opțiune
+        optiuni.forEach(optiune => {
+            optiune.addEventListener('click', function() {
+                // Verifică dacă quiz-ul a fost deja verificat
+                if (btnVerifica.disabled) return;
+                
+                const parent = this.closest('.question-card');
+                const toateOptiunile = parent.querySelectorAll('.option');
+                
+                // Resetează toate opțiunile din această întrebare
+                toateOptiunile.forEach(opt => opt.classList.remove('selected'));
+                
+                // Marchează opțiunea selectată
+                this.classList.add('selected');
+            });
+        });
+        
+        // Verifică răspunsurile
+        btnVerifica.addEventListener('click', function() {
+            let scor = 0;
+            let toateRaspunse = true;
+            
+            intrebari.forEach(intrebare => {
+                const raspunsCorect = intrebare.getAttribute('data-correct');
+                const optiuneSelectata = intrebare.querySelector('.option.selected');
+                
+                if (!optiuneSelectata) {
+                    toateRaspunse = false;
+                    return;
+                }
+                
+                const raspunsUtilizator = optiuneSelectata.getAttribute('data-answer');
+                
+                // Marchează răspunsul corect
+                const optiuneCorecta = intrebare.querySelector(`.option[data-answer="${raspunsCorect}"]`);
+                optiuneCorecta.classList.add('correct');
+                
+                // Verifică dacă răspunsul utilizatorului este corect
+                if (raspunsUtilizator === raspunsCorect) {
+                    scor++;
+                } else {
+                    optiuneSelectata.classList.add('wrong');
+                }
+            });
+            
+            if (!toateRaspunse) {
+                alert('⚠️ Te rog răspunde la toate întrebările înainte de verificare!');
+                // Resetează marcajele
+                document.querySelectorAll('.option.correct, .option.wrong').forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                });
+                return;
+            }
+            
+            // Afișează rezultatul
+            scorEl.textContent = `${scor} / 5`;
+            
+            // Mesaj în funcție de scor
+            if (scor === 5) {
+                titluRezultat.textContent = '🏆 PERFECT! 🏆';
+                emojiRezultat.textContent = '🏆';
+                mesajFinal.textContent = 'Ești un adevărat expert Brawl Stars! Bravo!';
+            } else if (scor >= 3) {
+                titluRezultat.textContent = '🎉 Foarte bine!';
+                emojiRezultat.textContent = '🎉';
+                mesajFinal.textContent = 'Cunoști bine jocul! Mai poți îmbunătăți scorul!';
+            } else if (scor >= 1) {
+                titluRezultat.textContent = '💪 Continuă să înveți!';
+                emojiRezultat.textContent = '💪';
+                mesajFinal.textContent = 'Mai exersează jocul și revino pentru un scor mai bun!';
+            } else {
+                titluRezultat.textContent = '😅 Hop, hop!';
+                emojiRezultat.textContent = '😅';
+                mesajFinal.textContent = 'Se pare că ai nevoie de mai mult timp cu Brawl Stars!';
+            }
+            
+            rezultat.classList.add('show');
+            btnVerifica.disabled = true;
+            
+            // Scroll spre rezultat
+            rezultat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        
+        // Resetează quiz-ul
+        btnReseteaza.addEventListener('click', function() {
+            // Resetează toate opțiunile
+            optiuni.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+            });
+            
+            // Ascunde rezultatul
+            rezultat.classList.remove('show');
+            
+            // Reactivează butonul de verificare
+            btnVerifica.disabled = false;
+            
+            // Scroll sus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

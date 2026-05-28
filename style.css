@@ -1,0 +1,298 @@
+/* ===== VARIABILE CULORI ===== */
+:root {
+    --galben: #FFD93D;
+    --portocaliu: #FF6B35;
+    --rosu: #E63946;
+    --albastru: #1E3A8A;
+    --albastru-deschis: #4ECDC4;
+    --mov: #6A0DAD;
+    --mov-deschis: #B57EDC;
+    --negru: #1A1A2E;
+    --negru-card: #16213E;
+    --alb: #FFFFFF;
+    --gri-deschis: #F4F4F4;
+    --umbra: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --umbra-mare: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lilita One', 'Bangers', cursive, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, var(--negru) 0%, var(--albastru) 50%, var(--mov) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--alb);
+    overflow-x: hidden;
+}
+
+/* Fundal cu stele animate */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, var(--galben), transparent),
+        radial-gradient(2px 2px at 60px 70px, var(--alb), transparent),
+        radial-gradient(1px 1px at 50px 160px, var(--mov-deschis), transparent),
+        radial-gradient(2px 2px at 130px 80px, var(--galben), transparent),
+        radial-gradient(2px 2px at 90px 40px, var(--alb), transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: misca-stele 100s linear infinite;
+}
+
+@keyframes misca-stele {
+    from { background-position: 0 0; }
+    to { background-position: 200px 200px; }
+}
+
+/* ===== ANTET ===== */
+header {
+    background: linear-gradient(90deg, var(--rosu) 0%, var(--portocaliu) 50%, var(--galben) 100%);
+    padding: 20px 40px;
+    box-shadow: var(--umbra-mare);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid var(--negru);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--alb);
+    text-shadow: 
+        3px 3px 0 var(--negru),
+        -1px -1px 0 var(--negru),
+        1px -1px 0 var(--negru),
+        -1px 1px 0 var(--negru);
+    letter-spacing: 2px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+/* ===== MENIU NAVIGARE ===== */
+nav {
+    background: var(--negru);
+    padding: 15px 40px;
+    box-shadow: var(--umbra);
+    position: sticky;
+    top: 95px;
+    z-index: 99;
+    border-bottom: 3px solid var(--galben);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--alb);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: var(--albastru);
+    border: 2px solid transparent;
+    letter-spacing: 1px;
+}
+
+.nav-link:hover {
+    background: var(--galben);
+    color: var(--negru);
+    transform: translateY(-3px) scale(1.05);
+    border-color: var(--alb);
+    box-shadow: 0 5px 15px rgba(255, 217, 61, 0.5);
+}
+
+.nav-link.activ {
+    background: var(--rosu);
+    border-color: var(--galben);
+}
+
+/* Buton inapoi */
+.btn-back {
+    background: var(--mov);
+    color: var(--alb);
+    border: 2px solid var(--galben);
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-back:hover {
+    background: var(--galben);
+    color: var(--negru);
+    transform: translateX(-5px);
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: calc(100vh - 250px);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 3.5rem;
+    color: var(--galben);
+    text-shadow: 
+        4px 4px 0 var(--rosu),
+        -2px -2px 0 var(--negru),
+        2px -2px 0 var(--negru),
+        -2px 2px 0 var(--negru),
+        2px 2px 0 var(--negru);
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+    animation: title-bounce 1s ease-out;
+}
+
+@keyframes title-bounce {
+    0% { opacity: 0; transform: translateY(-50px) scale(0.5); }
+    60% { transform: translateY(10px) scale(1.1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== SUBSOL ===== */
+footer {
+    background: var(--negru);
+    color: var(--alb);
+    text-align: center;
+    padding: 25px;
+    border-top: 4px solid var(--galben);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+}
+
+footer .nume {
+    color: var(--galben);
+    font-size: 1.4rem;
+}
+
+/* ===== CARDS GENERICE ===== */
+.card {
+    background: rgba(22, 33, 62, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--umbra-mare);
+    border: 3px solid var(--galben);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(255, 217, 61, 0.3);
+}
+
+/* ===== RESPONSIVE - MOBIL ===== */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+        text-align: center;
+        width: 100%;
+    }
+    
+    nav {
+        padding: 10px 15px;
+        top: 75px;
+    }
+    
+    .nav-container {
+        gap: 8px;
+    }
+    
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    main {
+        padding: 20px 10px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    footer p {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .nav-link {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .page-title {
+        font-size: 1.6rem;
+    }
+    
+    .btn-back {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+}

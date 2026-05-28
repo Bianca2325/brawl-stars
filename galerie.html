@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Brawl Stars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .back-btn-container {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--galben);
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 var(--rosu), -1px -1px 0 var(--negru), 1px -1px 0 var(--negru), -1px 1px 0 var(--negru), 1px 1px 0 var(--negru);
+            letter-spacing: 2px;
+        }
+        
+        /* ========== BRAWLERI ========== */
+        .brawlers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .brawler-card {
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.9), rgba(30, 58, 138, 0.9));
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            border: 3px solid var(--galben);
+            box-shadow: var(--umbra);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: pop-in 0.6s ease-out backwards;
+        }
+        
+        .brawler-card:nth-child(1) { animation-delay: 0.05s; }
+        .brawler-card:nth-child(2) { animation-delay: 0.1s; }
+        .brawler-card:nth-child(3) { animation-delay: 0.15s; }
+        .brawler-card:nth-child(4) { animation-delay: 0.2s; }
+        .brawler-card:nth-child(5) { animation-delay: 0.25s; }
+        .brawler-card:nth-child(6) { animation-delay: 0.3s; }
+        .brawler-card:nth-child(7) { animation-delay: 0.35s; }
+        .brawler-card:nth-child(8) { animation-delay: 0.4s; }
+        
+        @keyframes pop-in {
+            from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        
+        .brawler-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 217, 61, 0.5);
+            border-color: var(--alb);
+        }
+        
+        .brawler-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 217, 61, 0.3), transparent);
+            transition: left 0.6s;
+            pointer-events: none;
+        }
+        
+        .brawler-card:hover::after {
+            left: 100%;
+        }
+        
+        /* Container imagine brawler */
+        .brawler-img-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 12px;
+            background: radial-gradient(circle at 50% 65%, rgba(255, 217, 61, 0.4), rgba(255, 107, 53, 0.2) 50%, transparent 75%);
+            border-radius: 50%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            animation: brawler-idle 3s ease-in-out infinite;
+        }
+        
+        .brawler-img-container::before {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 12px;
+            background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5), transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .brawler-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+            transition: transform 0.4s ease;
+        }
+        
+        .brawler-card:hover .brawler-img-container img {
+            transform: scale(1.08);
+        }
+        
+        @keyframes brawler-idle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .brawler-name {
+            font-size: 1.4rem;
+            color: var(--galben);
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 var(--negru);
+        }
+        
+        .brawler-rarity {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+        
+        .rarity-common { background: #B0BEC5; color: var(--negru); }
+        .rarity-rare { background: #4ECDC4; color: var(--negru); }
+        .rarity-epic { background: #B57EDC; color: var(--alb); }
+        .rarity-mythic { background: var(--rosu); color: var(--alb); }
+        .rarity-legendary { background: linear-gradient(90deg, var(--galben), var(--portocaliu)); color: var(--negru); }
+        
+        .brawler-desc {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            color: var(--alb);
+            line-height: 1.4;
+        }
+        
+        /* ========== GAMEMODES ========== */
+        .gamemodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .gamemode-card {
+            background: rgba(22, 33, 62, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--galben);
+            box-shadow: var(--umbra-mare);
+            transition: all 0.4s ease;
+            animation: slide-up 0.7s ease-out backwards;
+        }
+        
+        .gamemode-card:nth-child(1) { animation-delay: 0.1s; }
+        .gamemode-card:nth-child(2) { animation-delay: 0.2s; }
+        .gamemode-card:nth-child(3) { animation-delay: 0.3s; }
+        .gamemode-card:nth-child(4) { animation-delay: 0.4s; }
+        .gamemode-card:nth-child(5) { animation-delay: 0.5s; }
+        .gamemode-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gamemode-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.5);
+        }
+        
+        .gamemode-banner {
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mode-gem-grab { background: linear-gradient(135deg, #4ECDC4, #6A0DAD); }
+        .mode-showdown { background: linear-gradient(135deg, #FF6B35, #E63946); }
+        .mode-brawl-ball { background: linear-gradient(135deg, #FFD93D, #FF6B35); }
+        .mode-heist { background: linear-gradient(135deg, #1E3A8A, #6A0DAD); }
+        .mode-bounty { background: linear-gradient(135deg, #FFD93D, #4ECDC4); }
+        .mode-knockout { background: linear-gradient(135deg, #E63946, #1A1A2E); }
+        
+        .gamemode-svg {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto;
+            display: block;
+            animation: rotate-slow 8s linear infinite;
+        }
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .gamemode-name {
+            font-size: 1.6rem;
+            color: var(--alb);
+            text-shadow: 3px 3px 0 var(--negru);
+            margin-top: 10px;
+            letter-spacing: 1.5px;
+        }
+        
+        .gamemode-body {
+            padding: 20px;
+        }
+        
+        .gamemode-info {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .info-tag {
+            background: var(--mov);
+            color: var(--alb);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .gamemode-desc {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--alb);
+        }
+        
+        /* ========== SCENE JOC ========== */
+        .scenes-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .scene-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 3px solid var(--galben);
+            box-shadow: var(--umbra-mare);
+            background: rgba(22, 33, 62, 0.95);
+            animation: scene-appear 0.8s ease-out backwards;
+        }
+        
+        .scene-card:nth-child(1) { animation-delay: 0.1s; }
+        .scene-card:nth-child(2) { animation-delay: 0.25s; }
+        .scene-card:nth-child(3) { animation-delay: 0.4s; }
+        .scene-card:nth-child(4) { animation-delay: 0.55s; }
+        
+        @keyframes scene-appear {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .scene-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 217, 61, 0.4);
+        }
+        
+        .scene-img-container {
+            width: 100%;
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1A1A2E, #16213E);
+        }
+        
+        .scene-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .scene-card:hover .scene-img-container img {
+            transform: scale(1.1);
+        }
+        
+        /* Overlay subtil pe imagini scene */
+        .scene-img-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+            pointer-events: none;
+        }
+        
+        .scene-info {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .scene-title {
+            font-size: 1.4rem;
+            color: var(--galben);
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 var(--negru);
+        }
+        
+        .scene-desc {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95rem;
+            color: var(--alb);
+            line-height: 1.5;
+        }
+        
+        /* Particule decorative */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float-up 15s linear infinite;
+        }
+        
+        @keyframes float-up {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .brawler-img-container {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .brawler-name {
+                font-size: 1.1rem;
+            }
+            
+            .gamemode-svg {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .gamemode-name {
+                font-size: 1.3rem;
+            }
+            
+            .scene-img-container {
+                height: 200px;
+            }
+            
+            .scene-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <span class="particle" style="left: 10%; animation-delay: 0s;">⭐</span>
+        <span class="particle" style="left: 25%; animation-delay: 3s;">💎</span>
+        <span class="particle" style="left: 50%; animation-delay: 6s;">🎯</span>
+        <span class="particle" style="left: 75%; animation-delay: 9s;">⚡</span>
+        <span class="particle" style="left: 90%; animation-delay: 12s;">🏆</span>
+    </div>
+    
+    <header>
+        <div class="header-container">
+            <h1>🎮 PROIECT BRAWL STARS 🎮</h1>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">🏠 Acasă</a>
+            <a href="jocuri-similare.html" class="nav-link">🎯 Jocuri Similare</a>
+            <a href="galerie.html" class="nav-link activ">🖼️ Galerie</a>
+            <a href="quiz.html" class="nav-link">❓ Quiz</a>
+            <a href="contact.html" class="nav-link">📧 Contact</a>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="back-btn-container">
+            <a href="index.html" class="btn-back">⬅ Înapoi la Pagina Principală</a>
+        </div>
+        
+        <h2 class="page-title">🖼️ GALERIE BRAWL STARS 🖼️</h2>
+        
+        <!-- ========== BRAWLERI ========== -->
+        <section class="gallery-section">
+            <h3 class="section-title">⚔️ Brawleri Populari ⚔️</h3>
+            <div class="brawlers-grid">
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/shelly.png?v=2" alt="Shelly">
+                    </div>
+                    <h4 class="brawler-name">Shelly</h4>
+                    <span class="brawler-rarity rarity-common">Starting</span>
+                    <p class="brawler-desc">Brawler cu shotgun, perfect pentru începători</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/nita.png?v=2" alt="Nita">
+                    </div>
+                    <h4 class="brawler-name">Nita</h4>
+                    <span class="brawler-rarity rarity-rare">Rare</span>
+                    <p class="brawler-desc">Invocă un urs imens pentru a ataca inamicii</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/spike.png?v=2" alt="Spike">
+                    </div>
+                    <h4 class="brawler-name">Spike</h4>
+                    <span class="brawler-rarity rarity-legendary">Legendary</span>
+                    <p class="brawler-desc">Cactus drăguț cu țepi explozivi mortali</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/leon.png?v=2" alt="Leon">
+                    </div>
+                    <h4 class="brawler-name">Leon</h4>
+                    <span class="brawler-rarity rarity-legendary">Legendary</span>
+                    <p class="brawler-desc">Asasin care devine invizibil în Super</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/el-primo.png?v=2" alt="El Primo">
+                    </div>
+                    <h4 class="brawler-name">El Primo</h4>
+                    <span class="brawler-rarity rarity-rare">Rare</span>
+                    <p class="brawler-desc">Wrestler musculos care lovește puternic</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/crow.png?v=2" alt="Crow">
+                    </div>
+                    <h4 class="brawler-name">Crow</h4>
+                    <span class="brawler-rarity rarity-legendary">Legendary</span>
+                    <p class="brawler-desc">Otrăvește inamicii cu cuțitele sale</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/8bit.png?v=2" alt="8-Bit">
+                    </div>
+                    <h4 class="brawler-name">8-Bit</h4>
+                    <span class="brawler-rarity rarity-epic">Epic</span>
+                    <p class="brawler-desc">Cabinet de arcade cu damage mare</p>
+                </div>
+                
+                <div class="brawler-card">
+                    <div class="brawler-img-container">
+                        <img src="images/poco.png?v=2" alt="Poco">
+                    </div>
+                    <h4 class="brawler-name">Poco</h4>
+                    <span class="brawler-rarity rarity-rare">Rare</span>
+                    <p class="brawler-desc">Vindecă echipa cu muzica sa</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== GAMEMODES ========== -->
+        <section class="gallery-section">
+            <h3 class="section-title">🎯 Moduri de Joc 🎯</h3>
+            <div class="gamemodes-grid">
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-gem-grab">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,15 25,40 50,85 75,40" fill="#FF6B9D"/>
+                            <polygon points="50,15 25,40 50,40" fill="#FF8FB3"/>
+                            <polygon points="50,15 75,40 50,40" fill="#E63A78"/>
+                            <polygon points="25,40 50,40 50,85" fill="#C82A65"/>
+                            <polygon points="75,40 50,40 50,85" fill="#FF6B9D"/>
+                            <polygon points="35,28 45,25 42,35" fill="white" opacity="0.7"/>
+                        </svg>
+                        <h4 class="gamemode-name">GEM GRAB</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">3v3</span>
+                            <span class="info-tag">Obiectiv</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            Colectează 10 gemuri și ține-le timp de 15 secunde pentru a câștiga. 
+                            Modul cel mai popular și emblematic al jocului.
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-showdown">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="48" rx="32" ry="35" fill="#F5F5DC"/>
+                            <ellipse cx="50" cy="48" rx="32" ry="35" fill="none" stroke="#1A1A2E" stroke-width="2"/>
+                            <circle cx="38" cy="48" r="8" fill="#1A1A2E"/>
+                            <circle cx="62" cy="48" r="8" fill="#1A1A2E"/>
+                            <circle cx="38" cy="48" r="3" fill="#E63946"/>
+                            <circle cx="62" cy="48" r="3" fill="#E63946"/>
+                            <polygon points="50,58 45,68 55,68" fill="#1A1A2E"/>
+                            <rect x="35" y="75" width="30" height="10" fill="#F5F5DC" stroke="#1A1A2E" stroke-width="1.5"/>
+                            <line x1="43" y1="75" x2="43" y2="85" stroke="#1A1A2E" stroke-width="1.5"/>
+                            <line x1="50" y1="75" x2="50" y2="85" stroke="#1A1A2E" stroke-width="1.5"/>
+                            <line x1="57" y1="75" x2="57" y2="85" stroke="#1A1A2E" stroke-width="1.5"/>
+                        </svg>
+                        <h4 class="gamemode-name">SHOWDOWN</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">Solo/Duo</span>
+                            <span class="info-tag">Battle Royale</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            10 jucători intră pe o hartă mare, ultimul rămas în viață câștigă. 
+                            Versiunea Brawl Stars de battle royale.
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-brawl-ball">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="38" fill="white" stroke="#1A1A2E" stroke-width="2"/>
+                            <polygon points="50,28 38,38 42,52 58,52 62,38" fill="#1A1A2E"/>
+                            <polygon points="38,38 28,48 32,62 42,52" fill="#1A1A2E"/>
+                            <polygon points="62,38 72,48 68,62 58,52" fill="#1A1A2E"/>
+                            <polygon points="42,52 32,62 42,75 58,75 68,62 58,52" fill="white"/>
+                            <polygon points="50,75 42,75 50,85 58,75" fill="#1A1A2E"/>
+                        </svg>
+                        <h4 class="gamemode-name">BRAWL BALL</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">3v3</span>
+                            <span class="info-tag">Sport</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            Fotbal cu Brawleri! Marchează 2 goluri pentru a câștiga. 
+                            Combină acțiunea cu sportul.
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-heist">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="15" y="25" width="70" height="60" fill="#5D6D7E" rx="4"/>
+                            <rect x="20" y="30" width="60" height="50" fill="#34495E" rx="3"/>
+                            <circle cx="50" cy="55" r="15" fill="#7F8C8D"/>
+                            <circle cx="50" cy="55" r="10" fill="#34495E"/>
+                            <line x1="50" y1="45" x2="50" y2="65" stroke="#FFD93D" stroke-width="2"/>
+                            <line x1="40" y1="55" x2="60" y2="55" stroke="#FFD93D" stroke-width="2"/>
+                            <line x1="43" y1="48" x2="57" y2="62" stroke="#FFD93D" stroke-width="1.5"/>
+                            <line x1="57" y1="48" x2="43" y2="62" stroke="#FFD93D" stroke-width="1.5"/>
+                            <circle cx="50" cy="55" r="3" fill="#FFD93D"/>
+                            <circle cx="25" cy="35" r="2" fill="#FFD93D"/>
+                            <circle cx="75" cy="35" r="2" fill="#FFD93D"/>
+                            <circle cx="25" cy="75" r="2" fill="#FFD93D"/>
+                            <circle cx="75" cy="75" r="2" fill="#FFD93D"/>
+                        </svg>
+                        <h4 class="gamemode-name">HEIST</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">3v3</span>
+                            <span class="info-tag">Strategie</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            Atacă seiful echipei adverse înainte ca ei să-l atace pe al tău. 
+                            Mod intens care cere strategie.
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-bounty">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,15 58,38 82,38 63,52 70,75 50,62 30,75 37,52 18,38 42,38" fill="#FFD93D" stroke="#1A1A2E" stroke-width="2"/>
+                            <polygon points="50,25 55,40 68,40 58,50 62,65 50,57 38,65 42,50 32,40 45,40" fill="#FFA500"/>
+                            <polygon points="50,25 55,40 68,40 58,50 62,55 50,48" fill="#FFE066"/>
+                        </svg>
+                        <h4 class="gamemode-name">BOUNTY</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">3v3</span>
+                            <span class="info-tag">Eliminări</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            Adună stele eliminând adversarii. Echipa cu cele mai multe stele 
+                            la final câștigă meciul.
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="gamemode-card">
+                    <div class="gamemode-banner mode-knockout">
+                        <svg class="gamemode-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 25 40 Q 25 25 40 22 L 65 22 Q 80 25 80 40 L 80 55 Q 80 70 70 75 L 65 80 L 35 80 Q 25 75 25 65 Z" fill="#E63946"/>
+                            <path d="M 30 40 Q 30 30 42 28 L 62 28 Q 75 30 75 42 L 75 55 Q 75 67 68 72 L 62 75 L 38 75 Q 30 70 30 62 Z" fill="#C0392B"/>
+                            <line x1="40" y1="35" x2="40" y2="72" stroke="#9B1C2A" stroke-width="2"/>
+                            <line x1="50" y1="35" x2="50" y2="72" stroke="#9B1C2A" stroke-width="2"/>
+                            <line x1="60" y1="35" x2="60" y2="72" stroke="#9B1C2A" stroke-width="2"/>
+                            <rect x="35" y="78" width="35" height="8" fill="#FFD93D"/>
+                            <line x1="35" y1="82" x2="70" y2="82" stroke="#1A1A2E" stroke-width="1"/>
+                        </svg>
+                        <h4 class="gamemode-name">KNOCKOUT</h4>
+                    </div>
+                    <div class="gamemode-body">
+                        <div class="gamemode-info">
+                            <span class="info-tag">3v3</span>
+                            <span class="info-tag">Round-based</span>
+                        </div>
+                        <p class="gamemode-desc">
+                            Eliminări fără respawn! Câștigă 2 din 3 runde pentru a triumfa. 
+                            Mod intens cu strategie ridicată.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- ========== SCENE JOC ========== -->
+        <section class="gallery-section">
+            <h3 class="section-title">🌟 Scene din Joc 🌟</h3>
+            <div class="scenes-gallery">
+                
+                <div class="scene-card">
+                    <div class="scene-img-container">
+                        <img src="images/scena-arena.png?v=2" alt="Arenă de luptă">
+                    </div>
+                    <div class="scene-info">
+                        <h4 class="scene-title">🏟️ Arenă de Luptă</h4>
+                        <p class="scene-desc">Hartă colorată cu obstacole din lemn, tufișuri și brawleri în acțiune pe terenul de joc</p>
+                    </div>
+                </div>
+                
+                <div class="scene-card">
+                    <div class="scene-img-container">
+                        <img src="images/scena-super.png?v=2" alt="Super activat">
+                    </div>
+                    <div class="scene-info">
+                        <h4 class="scene-title">💥 Super Activat!</h4>
+                        <p class="scene-desc">Abilitatea specială spectaculoasă a Brawlerilor, cu efectul galben de țintire înainte de lansare</p>
+                    </div>
+                </div>
+                
+                <div class="scene-card">
+                    <div class="scene-img-container">
+                        <img src="images/scena-victorie.png?v=2" alt="Victorie">
+                    </div>
+                    <div class="scene-info">
+                        <h4 class="scene-title">🏆 Victorie!</h4>
+                        <p class="scene-desc">Momentul triumfător al câștigării meciului cu trofee, experiență și recompense în jetoane</p>
+                    </div>
+                </div>
+                
+                <div class="scene-card">
+                    <div class="scene-img-container">
+                        <img src="images/scena-brawlpass.png?v=2" alt="Brawl Pass">
+                    </div>
+                    <div class="scene-info">
+                        <h4 class="scene-title">🎁 Brawl Pass</h4>
+                        <p class="scene-desc">Sistemul de Battle Pass sezonier cu skin-uri exclusive, monede și recompense pentru progres</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 Realizat de: <span class="nume">Ciobota Bianca</span>, clasa a XI-a E 📚</p>
+    </footer>
+</body>
+</html>
